@@ -13,7 +13,7 @@ It has two tools:
 
 | Tool | What it does | What it returns |
 |---|---|---|
-| `build` | Runs `dotnet build` and reads the binary log | Each error with code, file, line and column; warnings counted by code |
+| `build` | Runs `dotnet build` and reads the binary log | Each error with code, file, line and column. Warnings counted by code |
 | `test` | Builds first, then runs `dotnet test` and reads the TRX report | Counts, and each failed test with message, file and line. If the build fails, the build errors |
 
 ## What the agent gets
@@ -31,7 +31,7 @@ A test run with two failures:
 ```
 
 Paths are relative to the workspace. Long messages are cut, and lists stop at a limit the agent can raise
-(`maxItems`, `maxFailures`); `truncated` says when that happened.
+(`maxItems`, `maxFailures`). `truncated` says when that happened.
 
 ## Before and after
 
@@ -53,7 +53,7 @@ How to read it:
   `dotnet test` prints the Entity Framework Core logs it wrote. That is common in real projects, but it is the reason
   for most of the 19,504 tokens, not the test runner itself.
 - Measured on Windows with the console in Spanish. The language of the messages and the length of the paths change
-  the numbers a little. Tokens are counted with the `o200k_base` tokenizer; other models count a little differently.
+  the numbers a little. Tokens are counted with the `o200k_base` tokenizer. Other models count a little differently.
 
 In one manual try with Claude Code on the broken sample, the agent chose the `test` tool by itself, without being told
 to, found the changed rule from the two failures, and called the tool again to check its fix. One try, not a
@@ -80,7 +80,7 @@ dotnet tool install --global DotnetAgentTools --add-source artifacts
 ```
 
 The server works inside one folder, the workspace: every path the agent passes must be inside it. By default it is the
-folder the server starts in; `--Workspace:Root <folder>` sets it.
+folder the server starts in. `--Workspace:Root <folder>` sets it.
 
 ### Claude Code
 
@@ -125,13 +125,13 @@ Add `.vscode/mcp.json` to your solution:
 ## Other tools
 
 There are bigger MCP servers for .NET, such as dotnet-mcp, dotnet-build-test-mcp, dotnetstaticanalysismcp and
-dotnet-test-mcp. Some cover the whole CLI; others add analysis. This one is small on purpose: two tools, short
+dotnet-test-mcp. Some cover the whole CLI. Others add analysis. This one is small on purpose: two tools, short
 answers, and a measurement you can repeat.
 
 ## How it fits with dotnet-agent-kit
 
 [dotnet-agent-kit](https://github.com/robmardeveloper/dotnet-agent-kit) gives an agent rules and skills for .NET
-work. The rules tell the agent what to do; these tools give it just the information it needs to check it.
+work. The rules tell the agent what to do. These tools give it just the information it needs to check it.
 
 ## Development
 
