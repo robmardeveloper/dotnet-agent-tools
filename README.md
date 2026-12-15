@@ -111,8 +111,7 @@ Add `.vscode/mcp.json` to your solution:
 - **It runs your project's code.** Building runs MSBuild targets and tests run test code, as `dotnet build` and
   `dotnet test` do. Use it only on code you trust.
 - **`test` needs Microsoft.Testing.Platform and xUnit v3.** The workspace's `global.json` must set
-  `"test": { "runner": "Microsoft.Testing.Platform" }`. On VSTest the tool says so and does not run. VSTest support is
-  planned for the next version.
+  `"test": { "runner": "Microsoft.Testing.Platform" }`. On VSTest the tool says so and does not run.
 - **One command at a time.** If the agent calls both tools at once, the second waits: two builds of the same project
   at the same time fight over the same files.
 - **Each dotnet command stops after 5 minutes.** `test` runs two commands, the build and the tests, so it can take
